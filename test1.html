@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NullCore NextGen - Configuration Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070708;
+      --sidebar-bg: #0c0c0e;
+      --accent-orange: #ff5722;
+      --border-classic: #ffffff;
+      --text-main: #ffffff;
+      --text-muted: #8a8a93;
+      --card-hover-bg: rgba(255, 255, 255, 0.02);
+      
+      /* Switch Colors */
+      --switch-off-bg: #333336;
+      --switch-off-thumb: #8a8a93;
+      --switch-on-bg: #ffffff;
+      --switch-on-thumb: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Streak Lines Background Matrix Effect */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      transform: rotate(-15deg);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-window {
+      width: 1020px;
+      height: 680px;
+      background-color: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      display: flex;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+
+    /* Left Navigation Panel */
+    .sidebar {
+      width: 210px;
+      background-color: var(--sidebar-bg);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30px 20px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      margin-bottom: 40px;
+    }
+
+    .brand-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      color: var(--accent-orange);
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-grow: 1;
+    }
+
+    .nav-item {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 10px 12px;
+      border-radius: 8px;
+      transition: color 0.2s ease, background 0.2s ease;
+      text-transform: lowercase;
+    }
+
+    .nav-item:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-item.active {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Sidebar Footer Info Token Profile */
+    .license-box {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .license-id {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .license-id::before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, #7928ca, #ff0080);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255, 0, 128, 0.5);
+    }
+
+    .license-expiry {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Right Dynamic Content Workspace */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: #040405;
+      position: relative;
+      min-width: 0;
+    }
+
+    /* Tab Headers */
+    .tab-header {
+      height: 65px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      gap: 32px;
+      flex-shrink: 0;
+    }
+
+    .tab-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      padding: 20px 0;
+      transition: color 0.2s ease;
+    }
+
+    .tab-link:hover {
+      color: var(--text-main);
+    }
+
+    .tab-link.active {
+      color: var(--text-main);
+    }
+
+    .tab-link.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-main);
+    }
+
+    .category-context {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0; /* Critical for scrolling within flex children */
+    }
+    .category-context.active {
+      display: flex;
+    }
+
+    .viewport {
+      flex: 1;
+      padding: 25px 30px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .viewport.active {
+      display: block;
+    }
+
+    /* Masonry Layout for Natural Card Heights */
+    .masonry-grid {
+      column-count: 2;
+      column-gap: 20px;
+    }
+
+    /* ==========================================
+       UNIFIED CLASSIC ARCHITECTURE
+       ========================================== */
+    .module-card {
+      border: 1px solid var(--border-classic);
+      border-radius: 12px;
+      background: transparent;
+      padding: 18px 20px;
+      position: relative;
+      break-inside: avoid;
+      margin-bottom: 20px;
+      transition: background-color 0.3s ease;
+    }
+
+    .module-card:hover {
+      background: var(--card-hover-bg);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      padding-top: 2px;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    
+    .card-desc:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Fluid Animated Classic Switches */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider-toggle {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: var(--switch-off-bg);
+      transition: background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      border-radius: 20px;
+    }
+
+    .slider-toggle::before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--switch-off-thumb);
+      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+      border-radius: 50%;
+    }
+
+    input:checked + .slider-toggle {
+      background-color: var(--switch-on-bg);
+    }
+
+    input:checked + .slider-toggle::before {
+      transform: translateX(22px);
+      background-color: var(--switch-on-thumb);
+    }
+
+    /* Classic Form Elements */
+    .control-item {
+      margin-top: 14px;
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .control-value {
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+      height: 14px; /* Padding for easier clicking */
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="range"]:focus { outline: none; }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 3px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      height: 14px;
+      width: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+      -webkit-appearance: none;
+      margin-top: -5px;
+      transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.35);
+    }
+
+    select {
+      width: 100%;
+      background: #000000;
+      border: 1px solid #ffffff;
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='white'><polygon points='0,0 10,0 5,5'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      transition: background-color 0.2s ease;
+      margin-bottom: 4px;
+    }
+
+    select:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+    }
+
+    .dropdown-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .checkbox-container input {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 1px solid #ffffff;
+      background: transparent;
+      outline: none;
+      cursor: pointer;
+      position: relative;
+      border-radius: 3px;
+      transition: all 0.2s ease;
+    }
+
+    .checkbox-container input:checked::after {
+      content: "";
+      position: absolute;
+      top: 2px; left: 2px; width: 10px; height: 10px;
+      background: #ffffff;
+      border-radius: 1px;
+    }
+
+    /* Buttons & Utilities for Misc Tab */
+    .action-btn {
+      background: transparent;
+      border: 1px solid var(--border-classic);
+      color: var(--text-main);
+      padding: 6px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .action-btn.danger {
+      border-color: #ff4444;
+      color: #ff4444;
+    }
+
+    .action-btn.danger:hover {
+      background: rgba(255, 68, 68, 0.1);
+    }
+
+    .flex-row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .flex-gap {
+      display: flex;
+      gap: 10px;
+    }
+
+    .market-img-placeholder {
+      width: 100%;
+      height: 200px;
+      background-color: #000000;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Scrollbar Styling for Webkit */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255,255,255,0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-window">
+    <!-- Navigation Hub Panel -->
+    <div class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-title">NullCore</div>
+          <div class="brand-subtitle">NextGen</div>
+        </div>
+        <div class="nav-group">
+          <div class="nav-item active" onclick="switchCategory('visuals')">visuals</div>
+          <div class="nav-item" onclick="switchCategory('combat')">combat</div>
+          <div class="nav-item" onclick="switchCategory('player')">player</div>
+          <div class="nav-item" onclick="switchCategory('misc')">misc</div>
+          <div class="nav-item">info</div>
+        </div>
+      </div>
+      
+      <div class="license-box">
+        <div class="license-id">19169</div>
+        <div class="license-expiry">Expires: never</div>
+      </div>
+    </div>
+
+    <!-- Right Dynamic Content Engine Workspace -->
+    <div class="main-content">
+      
+      <!-- ==========================================
+           VISUALS CATEGORY
+           ========================================== -->
+      <div id="cat-visuals" class="category-context active">
+        <div class="tab-header">
+          <div class="tab-link active" onclick="switchSubTab('visuals', 'camera', this)">Camera</div>
+          <div class="tab-link" onclick="switchSubTab('visuals', 'world', this)">World</div>
+          <div class="tab-link" onclick="switchSubTab('visuals', 'menu', this)">Menu</div>
+          <div class="tab-link" onclick="switchSubTab('visuals', 'chams', this)">Chams</div>
+        </div>
+
+        <!-- Camera Array Layout -->
+        <div id="visuals-camera" class="viewport active">
+          <div class="masonry-grid">
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">FOV</div>
+                <label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label>
+              </div>
+              <div class="card-desc">FOV offset.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>Degrees</span><span class="control-value">12.82</span></div>
+                <input type="range" min="0" max="90" step="0.01" value="12.82" oninput="updateVal(this)">
+              </div>
+            </div>
+            
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">FPS Unlock</div>
+                <label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label>
+              </div>
+              <div class="card-desc">Higher FPS cap.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>FPS cap</span><span class="control-value">101</span></div>
+                <input type="range" min="30" max="360" step="1" value="101" oninput="updateVal(this)">
+              </div>
+            </div>
+            
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">Disable Camera Shake</div>
+                <label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label>
+              </div>
+              <div class="card-desc">No camera shake.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">Free Camera</div>
+                <label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label>
+              </div>
+              <div class="card-desc">Free camera mode.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>Speed</span><span class="control-value">340.00</span></div>
+                <input type="range" min="1" max="1000" step="1" value="340" oninput="updateVal(this, true)">
+              </div>
+              <div class="control-item">
+                <div class="control-label-row"><span>Sensitivity</span><span class="control-value">1.00</span></div>
+                <input type="range" min="0.1" max="5" step="0.01" value="1.00" oninput="updateVal(this)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- World Config Array Layout -->
+        <div id="visuals-world" class="viewport">
+          <div class="masonry-grid">
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">Custom Sky Color</div>
+                <label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label>
+              </div>
+              <div class="card-desc">Custom sky tint color.</div>
+              <select><option>Overlay</option><option>Flat</option></select>
+              <div class="control-item"><div class="control-label-row"><span>Red</span><span class="control-value">0.30</span></div><input type="range" min="0" max="1" step="0.01" value="0.30" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Green</span><span class="control-value">0.50</span></div><input type="range" min="0" max="1" step="0.01" value="0.50" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Blue</span><span class="control-value">1.00</span></div><input type="range" min="0" max="1" step="0.01" value="1.00" oninput="updateVal(this)"></div>
+            </div>
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">Custom Fog</div>
+                <label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label>
+              </div>
+              <div class="card-desc">Custom fog settings.</div>
+              <div class="control-item"><div class="control-label-row"><span>Red</span><span class="control-value">0.50</span></div><input type="range" min="0" max="1" step="0.01" value="0.50" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Green</span><span class="control-value">0.50</span></div><input type="range" min="0" max="1" step="0.01" value="0.50" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Blue</span><span class="control-value">0.50</span></div><input type="range" min="0" max="1" step="0.01" value="0.50" oninput="updateVal(this)"></div>
+              <div style="margin-top:12px;"><select><option>Linear</option><option>Exponential</option><option>Exponential Squared</option></select></div>
+              <div class="control-item"><div class="control-label-row"><span>Start Dist</span><span class="control-value">10</span></div><input type="range" min="0" max="50" step="1" value="10" oninput="updateVal(this, true)"></div>
+              <div class="control-item"><div class="control-label-row"><span>End Dist</span><span class="control-value">200</span></div><input type="range" min="50" max="1000" step="1" value="200" oninput="updateVal(this, true)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Density</span><span class="control-value">0.01</span></div><input type="range" min="0.01" max="1" step="0.01" value="0.01" oninput="updateVal(this)"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Config Array Layout -->
+        <div id="visuals-menu" class="viewport">
+          <div class="masonry-grid">
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">Show Keybinds List</div>
+                <label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label>
+              </div>
+              <div class="card-desc">Hotkey overlay.</div>
+            </div>
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">Watermark</div>
+                <label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label>
+              </div>
+              <div class="card-desc">Corner tag.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>Opacity</span><span class="control-value">0.00</span></div>
+                <input type="range" min="0" max="1" step="0.01" value="0.00" oninput="updateVal(this)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chams Engine Components -->
+        <div id="visuals-chams" class="viewport">
+          <div class="masonry-grid">
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">Team Chams</div>
+                <label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label>
+              </div>
+              <div style="margin-bottom:8px;"><select><option>Flat</option><option>Transparent</option></select></div>
+              <div class="control-item"><div class="control-label-row"><span>Brightness</span><span class="control-value">2.08</span></div><input type="range" min="0" max="5" step="0.01" value="2.08" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Red</span><span class="control-value">0.00</span></div><input type="range" min="0" max="1" step="0.01" value="0.00" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Green</span><span class="control-value">0.50</span></div><input type="range" min="0" max="1" step="0.01" value="0.50" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Blue</span><span class="control-value">1.00</span></div><input type="range" min="0" max="1" step="0.01" value="1.00" oninput="updateVal(this)"></div>
+              <label class="checkbox-container"><span>XRay</span><input type="checkbox"></label>
+            </div>
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">Local Chams</div>
+                <label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label>
+              </div>
+              <div style="margin-bottom:8px;"><select><option>Transparent</option><option>Flat</option></select></div>
+              <div class="control-item"><div class="control-label-row"><span>Brightness</span><span class="control-value">2.79</span></div><input type="range" min="0" max="5" step="0.01" value="2.79" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Red</span><span class="control-value">0.00</span></div><input type="range" min="0" max="1" step="0.01" value="0.00" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Green</span><span class="control-value">1.00</span></div><input type="range" min="0" max="1" step="0.01" value="1.00" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Blue</span><span class="control-value">0.00</span></div><input type="range" min="0" max="1" step="0.01" value="0.00" oninput="updateVal(this)"></div>
+              <label class="checkbox-container"><span>XRay</span><input type="checkbox"></label>
+            </div>
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">Enemy Chams</div>
+                <label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label>
+              </div>
+              <div style="margin-bottom:8px;"><select><option>Flat</option><option>Transparent</option></select></div>
+              <div class="control-item"><div class="control-label-row"><span>Brightness</span><span class="control-value">1.00</span></div><input type="range" min="0" max="5" step="0.01" value="1.00" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Red</span><span class="control-value">1.00</span></div><input type="range" min="0" max="1" step="0.01" value="1.00" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Green</span><span class="control-value">0.00</span></div><input type="range" min="0" max="1" step="0.01" value="0.00" oninput="updateVal(this)"></div>
+              <div class="control-item"><div class="control-label-row"><span>Blue</span><span class="control-value">0.00</span></div><input type="range" min="0" max="1" step="0.01" value="0.00" oninput="updateVal(this)"></div>
+              <label class="checkbox-container"><span>XRay</span><input type="checkbox"></label>
+            </div>
+            <div class="module-card">
+              <div class="card-header">
+                <div class="card-title">Global XRay</div>
+                <label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label>
+              </div>
+              <div class="card-desc">All chams through walls.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           COMBAT CATEGORY
+           ========================================== -->
+      <div id="cat-combat" class="category-context">
+        <div class="tab-header">
+          <div class="tab-link active" onclick="switchSubTab('combat', 'mech', this)">Mech</div>
+          <div class="tab-link" onclick="switchSubTab('combat', 'defence', this)">Defence</div>
+          <div class="tab-link" onclick="switchSubTab('combat', 'abilities', this)">Abilities</div>
+          <div class="tab-link" onclick="switchSubTab('combat', 'cooldowns', this)">Cooldowns</div>
+        </div>
+
+        <!-- Mech Tactical Matrix -->
+        <div id="combat-mech" class="viewport active">
+          <div class="masonry-grid">
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Reload Weapons</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Instantly refill all weapon ammo.</div>
+            </div>
+            
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Silent Aim</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Auto-aim at nearest enemy.</div>
+            </div>
+            
+            <div class="module-card"><div class="card-header"><div class="card-title">No Overheat</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">Weapons never overheat.</div></div>
+            
+            <div class="module-card"><div class="card-header"><div class="card-title">No Spread</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">Minimum bullet spread.</div></div>
+            
+            <div class="module-card"><div class="card-header"><div class="card-title">Fast Target Lock</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">Faster lock-on.</div></div>
+            
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">PVE Big Explode</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Bigger explosions.</div>
+            </div>
+            
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Modify Distance</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Lock range slider.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>Meters</span><span class="control-value">445.51</span></div>
+                <input type="range" min="0" max="1000" step="0.01" value="445.51" oninput="updateVal(this)">
+              </div>
+            </div>
+            
+            <div class="module-card"><div class="card-header"><div class="card-title">Free Module</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">Use modules for free.</div></div>
+            <div class="module-card"><div class="card-header"><div class="card-title">Fast Rotate</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">Faster turret rotation speed.</div></div>
+            <div class="module-card"><div class="card-header"><div class="card-title">Free Rotation</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div><div class="card-desc">360° aim.</div></div>
+          </div>
+        </div>
+
+        <!-- Defence Configurations Matrix -->
+        <div id="combat-defence" class="viewport">
+          <div class="masonry-grid">
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Shield HP Multiplier</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Boost shield HP.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>x shield hp</span><span class="control-value">7.81</span></div>
+                <input type="range" min="1" max="10" step="0.01" value="7.81" oninput="updateVal(this)">
+              </div>
+            </div>
+            <div class="module-card"><div class="card-header"><div class="card-title">Shield Refill</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">Always refill shields.</div></div>
+            <div class="module-card"><div class="card-header"><div class="card-title">Map Hazard Immunity</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">No map damage.</div></div>
+            <div class="module-card"><div class="card-header"><div class="card-title">Anti EMP</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">No EMP lockout.</div></div>
+            <div class="module-card"><div class="card-header"><div class="card-title">Anti Stealth</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">Target stealthed bots.</div></div>
+            <div class="module-card"><div class="card-header"><div class="card-title">Anti Blind</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">Prevent aim disorientation.</div></div>
+          </div>
+        </div>
+
+        <!-- Abilities Automation Arrays -->
+        <div id="combat-abilities" class="viewport">
+          <div class="masonry-grid">
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Auto Ability</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Auto-use skills.</div>
+              <div class="dropdown-label">Method</div>
+              <select><option>Method 1</option><option>Method 2</option><option>Reversed</option></select>
+              <div class="dropdown-label">Ability</div>
+              <select><option>All</option><option>Primary Only</option><option>Secondary Only</option></select>
+              <div class="control-item">
+                <div class="control-label-row"><span>Interval</span><span class="control-value">29</span></div>
+                <input type="range" min="1" max="100" step="1" value="29" oninput="updateVal(this, true)">
+              </div>
+              <div class="control-item">
+                <div class="control-label-row"><span>Burst Count</span><span class="control-value">5</span></div>
+                <input type="range" min="1" max="20" step="1" value="5" oninput="updateVal(this, true)">
+              </div>
+              <label class="checkbox-container"><span>On Tick</span><input type="checkbox"></label>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Auto Module</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Auto-use module.</div>
+              <div class="dropdown-label">Method</div>
+              <select><option>Method 1</option><option>Method 2</option><option>Reversed</option></select>
+              <div class="control-item">
+                <div class="control-label-row"><span>Interval</span><span class="control-value">320</span></div>
+                <input type="range" min="10" max="1000" step="1" value="320" oninput="updateVal(this, true)">
+              </div>
+              <div class="control-item">
+                <div class="control-label-row"><span>Burst Count</span><span class="control-value">1</span></div>
+                <input type="range" min="1" max="10" step="1" value="1" oninput="updateVal(this, true)">
+              </div>
+              <label class="checkbox-container"><span>On Tick</span><input type="checkbox" checked></label>
+            </div>
+            
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Module Reset</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Tap-ready module.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cooldown Processing Layout -->
+        <div id="combat-cooldowns" class="viewport">
+          <div class="masonry-grid">
+            <div class="module-card"><div class="card-header"><div class="card-title">No Cooldown</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">Always ready.</div></div>
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Modify Cooldown</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Cooldown multiplier.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>x cooldown</span><span class="control-value">1.00</span></div>
+                <input type="range" min="0" max="5" step="0.01" value="1.00" oninput="updateVal(this)">
+              </div>
+            </div>
+            <div class="module-card"><div class="card-header"><div class="card-title">No Module Cooldown</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div><div class="card-desc">No module cooldown.</div></div>
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Modify Duration</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Longer abilities.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>+ seconds</span><span class="control-value">-1.00</span></div>
+                <input type="range" min="-10" max="10" step="0.01" value="-1.00" oninput="updateVal(this)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           PLAYER CATEGORY
+           ========================================== -->
+      <div id="cat-player" class="category-context">
+        <div class="tab-header">
+          <div class="tab-link active" onclick="switchSubTab('player', 'move', this)">Move</div>
+          <div class="tab-link" onclick="switchSubTab('player', 'stealth', this)">Stealth</div>
+          <div class="tab-link" onclick="switchSubTab('player', 'model', this)">Model</div>
+          <div class="tab-link" onclick="switchSubTab('player', 'effects', this)">Effects</div>
+        </div>
+
+        <!-- Move Sub Tab -->
+        <div id="player-move" class="viewport active">
+          <div class="masonry-grid">
+            
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Speedhack</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">High speed.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>x speed</span><span class="control-value">2.00</span></div>
+                <input type="range" min="0.1" max="10" step="0.01" value="2.00" oninput="updateVal(this)">
+              </div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Legit Speedhack</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Light speed boost.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>x stick</span><span class="control-value">1.68</span></div>
+                <input type="range" min="1" max="3" step="0.01" value="1.68" oninput="updateVal(this)">
+              </div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Fast Legs Rotate</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Snappier legs.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Robot gravity</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Gravity slider.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>x gravity</span><span class="control-value">1.00</span></div>
+                <input type="range" min="0" max="5" step="0.01" value="1.00" oninput="updateVal(this)">
+              </div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Fly</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Air movement.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>Speed</span><span class="control-value">3.00</span></div>
+                <input type="range" min="0.1" max="10" step="0.01" value="3.00" oninput="updateVal(this)">
+              </div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Air Move</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Mid-air control.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">No Landing</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Disable landing animation.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Leap Forward</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Look dash.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>Strength</span><span class="control-value">60.00</span></div>
+                <input type="range" min="0" max="200" step="1" value="60" oninput="updateVal(this)">
+              </div>
+              <div class="control-item">
+                <div class="control-label-row"><span>Upward angle</span><span class="control-value">15.00</span></div>
+                <input type="range" min="0" max="90" step="1" value="15" oninput="updateVal(this)">
+              </div>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Stealth Sub Tab -->
+        <div id="player-stealth" class="viewport">
+          <div class="masonry-grid">
+            
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Auto Teleport</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Warp to targets.</div>
+              <div class="dropdown-label" style="margin-top: 6px;">Mode</div>
+              <select><option>Nearest</option><option>Lowest HP</option></select>
+              
+              <div class="control-item">
+                <div class="control-label-row"><span>Y Offset</span><span class="control-value">0.00</span></div>
+                <input type="range" min="-100" max="100" step="1" value="0" oninput="updateVal(this)">
+              </div>
+              <div class="control-item">
+                <div class="control-label-row"><span>X Offset</span><span class="control-value">0.00</span></div>
+                <input type="range" min="-100" max="100" step="1" value="0" oninput="updateVal(this)">
+              </div>
+
+              <label class="checkbox-container"><span>Behind enemy</span><input type="checkbox" checked></label>
+              <label class="checkbox-container"><span>Include bots</span><input type="checkbox"></label>
+              <label class="checkbox-container"><span>Visual TP</span><input type="checkbox"></label>
+              
+              <div class="dropdown-label">▼ TP Protectors</div>
+              <label class="checkbox-container"><span>Anti Reflector</span><input type="checkbox"></label>
+              <label class="checkbox-container"><span>Anti Bomb</span><input type="checkbox"></label>
+              <label class="checkbox-container"><span>Anti Ravana Shift</span><input type="checkbox"></label>
+              <label class="checkbox-container"><span>Anti Phase Shift</span><input type="checkbox"></label>
+
+              <div class="control-item">
+                <div class="control-label-row"><span>Unsafe flee Y (+)</span><span class="control-value">0.00</span></div>
+                <input type="range" min="0" max="200" step="1" value="0" oninput="updateVal(this)">
+              </div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Invisible</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Invisibility.</div>
+              <div class="dropdown-label" style="margin-top: 6px;">Bypass</div>
+              <select><option>Method 1</option><option>Method 2</option></select>
+              <div class="control-item">
+                <div class="control-label-row"><span>Y Offset</span><span class="control-value">50.00</span></div>
+                <input type="range" min="0" max="200" step="1" value="50" oninput="updateVal(this)">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Model Sub Tab -->
+        <div id="player-model" class="viewport">
+          <div class="masonry-grid">
+            
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Disable Ads</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Hide ad availability.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">No Collision</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Pass through objects.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Spoof Nickname</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Local fake name.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Custom Player Model</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Custom skin model.</div>
+              <div class="dropdown-label" style="margin-top: 6px;">Model</div>
+              <select><option>mushroom</option><option>ghost</option><option>robot</option></select>
+              <div class="control-item">
+                <div class="control-label-row"><span>Scale</span><span class="control-value">19.75</span></div>
+                <input type="range" min="1" max="50" step="0.01" value="19.75" oninput="updateVal(this)">
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Effects Sub Tab -->
+        <div id="player-effects" class="viewport">
+          <div class="masonry-grid">
+            
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Anti Jump</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Prevent jumping.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Block All Buffs/Debuffs</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Block status FX.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Block Speed Buffs</div><label class="switch"><input type="checkbox" checked><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">No speed buffs.</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================
+           MISC CATEGORY (NEW)
+           ========================================== -->
+      <div id="cat-misc" class="category-context">
+        <div class="tab-header">
+          <div class="tab-link active" onclick="switchSubTab('misc', 'configs', this)">Configs</div>
+          <div class="tab-link" onclick="switchSubTab('misc', 'market', this)">Market</div>
+          <div class="tab-link" onclick="switchSubTab('misc', 'game', this)">Game</div>
+        </div>
+
+        <!-- Configs Sub Tab -->
+        <div id="misc-configs" class="viewport active">
+          <div class="module-card flex-row-between">
+            <div class="card-title" style="margin: 0;">Current Config</div>
+            <div class="flex-gap">
+              <button class="action-btn">Create</button>
+              <button class="action-btn">refresh</button>
+            </div>
+          </div>
+          
+          <div class="module-card flex-row-between">
+            <div>
+              <div class="card-title" style="margin: 0;">First</div>
+              <div class="card-desc" style="margin-top: 4px; margin-bottom: 0;">yes</div>
+            </div>
+            <div class="flex-gap">
+              <button class="action-btn">Load</button>
+              <button class="action-btn danger">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Market Sub Tab -->
+        <div id="misc-market" class="viewport">
+          <div class="module-card flex-row-between" style="margin-bottom: 20px;">
+            <div>
+              <span class="card-title" style="margin: 0; margin-right: 10px;">Config Market</span>
+              <span class="card-desc" style="margin: 0;">1 configs available</span>
+            </div>
+            <button class="action-btn">refresh</button>
+          </div>
+
+          <div class="masonry-grid">
+            <div class="module-card">
+              <!-- Replaced user profile with a black placeholder as requested -->
+              <div class="market-img-placeholder"></div>
+              <div class="card-title" style="margin: 0;">TESTCFG</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Sub Tab -->
+        <div id="misc-game" class="viewport">
+          <div class="masonry-grid">
+            
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Realtime Hack</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Speed up game time.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>x speed</span><span class="control-value">6.48</span></div>
+                <input type="range" min="1" max="10" step="0.01" value="6.48" oninput="updateVal(this)">
+              </div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Mute Weapon Sounds</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Silence weapon sounds.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Mute Footsteps</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Silence mech steps.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Mute Ability Sounds</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Silence ability sounds.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Mute Announcer</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Silence announcer.</div>
+            </div>
+
+            <div class="module-card">
+              <div class="card-header"><div class="card-title">Time Hack</div><label class="switch"><input type="checkbox"><span class="slider-toggle"></span></label></div>
+              <div class="card-desc">Speed up game time.</div>
+              <div class="control-item">
+                <div class="control-label-row"><span>x speed</span><span class="control-value">6.00</span></div>
+                <input type="range" min="1" max="10" step="0.01" value="6.00" oninput="updateVal(this)">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Live Value Slider Sync Logic
+    function updateVal(slider, isInt = false) {
+      const valContainer = slider.parentNode.querySelector('.control-value');
+      if (valContainer) {
+        let parsedVal = parseFloat(slider.value);
+        valContainer.textContent = isInt ? parsedVal.toFixed(0) : parsedVal.toFixed(2);
+      }
+    }
+
+    // High Level Sidebar Group Switching Route
+    function switchCategory(catId) {
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      event.target.classList.add('active');
+
+      document.querySelectorAll('.category-context').forEach(cat => {
+        cat.classList.remove('active');
+      });
+      const targetCat = document.getElementById(`cat-${catId}`);
+      if (targetCat) {
+        targetCat.classList.add('active');
+      }
+    }
+
+    // Sub Tab Viewport Controller
+    function switchSubTab(catId, subTabId, element) {
+      const context = document.getElementById(`cat-${catId}`);
+      context.querySelectorAll('.tab-link').forEach(link => link.classList.remove('active'));
+      element.classList.add('active');
+
+      context.querySelectorAll('.viewport').forEach(view => view.classList.remove('active'));
+      const activeView = document.getElementById(`${catId}-${subTabId}`);
+      if (activeView) {
+        activeView.classList.add('active');
+      }
+    }
+  </script>
+</body>
+</html>
